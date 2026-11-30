@@ -1,0 +1,39 @@
+Spec History
+
+This folder holds each version of our specs and prompts, with the date, what changed, and why. Older versions are kept, not edited. The final spec is in the Specify section of the project report.
+
+Version 0 – Original Prompt ( November 19, 2026)
+A master prompt plus six sub-prompts, one per team member, so each person could build one part. When the parts were combined, the program ran but didn't work.
+
+Version 1 – First Working Program (November 19, 2026)
+Goal: make the combined program work on a real degree audit.
+
+Added the missing course catalog (Part 2): credits, prerequisites, corequisites, alternatives and duplicate-credit groups.
+Rewrote the parser. The old one marked requirements as done because it searched for the word "complete", which also appears in "Complete MCEN 4085". It now reads each course line (semester, code, credits, grade) and treats F, W, I, NR and NC as not earned.
+Fixed mismatched course codes (MATH1300 vs. MATH 1300) and a notebook-only install command.
+Scheduler follows the proposal's rules:
+at most one math and one physics course per semester
+limited ME courses per semester
+technical electives and MCEN 4045/4085 placed at the end
+semester loads kept even
+Electives become 3-credit placeholders. Semesters under 12 credits get extra electives.
+If the plan doesn't fit, the program lists what's missing and how many more semesters are needed.
+Added a sample audit that's tested on every run: every course placed, no prerequisite violations, at least 128 credits.
+Result on a real freshman audit: 7 semesters (Spring 2027 to Spring 2030), 12–16 credits each, no warnings.
+
+Version 2 – VS Code Terminal Display (November 20, 2026)
+Goal: show the plan inside VS Code instead of a separate web page.
+
+The terminal shows:
+a credit summary
+a checklist of the requirement sections
+one box per semester with codes, titles, credits and alternatives
+The web page's drop-downs were replaced by a swap menu: enter a course code, pick an alternative by number, and the plan reprints.
+Fixed course bundles (such as MATH 2130 + MATH 3430) not counting toward later prerequisites.
+
+Version 3 – Shorter Output, HTML Removed (November 25, 2026)
+Goal: make the program shorter and easier to follow.
+
+Removed the validation box from the output. The validation function stays, because it calculates the credit totals and is used by the sample test.
+Deleted all HTML code, since the terminal display replaced it.
+Fixed the NameError caused by one leftover reference to the HTML setting.
