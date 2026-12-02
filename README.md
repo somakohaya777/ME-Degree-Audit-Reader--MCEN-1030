@@ -1,4 +1,5 @@
-# Mcen-1030-final-project
+# ME degree audit reader
+
 degree audit reader
 ME Degree Audit Planner:
 Reads a CU Boulder degree audit (PDF) for the BS in Mechanical Engineering and builds a
